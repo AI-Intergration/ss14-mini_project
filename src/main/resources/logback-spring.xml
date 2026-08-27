@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configuration>
+    <!-- 
+        CRITICAL: For MCP Stdio transport, ALL logging MUST go to System.err (stderr)
+        stdout MUST remain clean for JSON-RPC communication.
+        Spring Boot banner is also disabled.
+    -->
+    
+    <!-- Console appender writing to stderr (System.err) -->
+    <appender name="STDERR" class="ch.qos.logback.core.ConsoleAppender">
+        <target>System.err</target>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- File appender for persistent logs -->
+    <appender name="FILE" class="ch.qos.logback.core.rolling.RollingFileAppender">
+        <file>logs/smarthub.log</file>
+        <rollingPolicy class="ch.qos.logback.core.rolling.TimeBasedRollingPolicy">
+            <fileNamePattern>logs/smarthub-%d{yyyy-MM-dd}.%i.log</fileNamePattern>
+            <maxFileSize>10MB</maxFileSize>
+            <maxHistory>30</maxHistory>
+            <totalSizeCap>100MB</totalSizeCap>
+        </rollingPolicy>
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <!-- Root logger - ALL output to stderr and file -->
+    <root level="INFO">
+        <appender-ref ref="STDERR"/>
+        <appender-ref ref="FILE"/>
+    </root>
+
+    <!-- Application specific loggers -->
+    <logger name="com.rikkei.smarthub" level="DEBUG" additivity="false">
+        <appender-ref ref="STDERR"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Spring AI loggers -->
+    <logger name="org.springframework.ai" level="DEBUG" additivity="false">
+        <appender-ref ref="STDERR"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Database loggers -->
+    <logger name="org.springframework.jdbc" level="DEBUG" additivity="false">
+        <appender-ref ref="STDERR"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+    <logger name="org.hibernate.SQL" level="DEBUG" additivity="false">
+        <appender-ref ref="STDERR"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+    <logger name="org.hibernate.type.descriptor.sql.BasicBinder" level="TRACE" additivity="false">
+        <appender-ref ref="STDERR"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- MCP related - keep verbose for debugging -->
+    <logger name="org.springframework.ai.mcp" level="DEBUG" additivity="false">
+        <appender-ref ref="STDERR"/>
+        <appender-ref ref="FILE"/>
+    </logger>
+
+    <!-- Suppress noisy loggers -->
+    <logger name="org.apache.kafka" level="WARN"/>
+    <logger name="org.springframework.kafka" level="WARN"/>
+</configuration>

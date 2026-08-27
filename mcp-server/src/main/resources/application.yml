@@ -1,0 +1,27 @@
+spring:
+  application:
+    name: smarthub-mcp-server
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/smarthub}
+    username: ${SPRING_DATASOURCE_USERNAME:smarthub}
+    password: ${SPRING_DATASOURCE_PASSWORD:smarthub}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  ai:
+    mcp:
+      server:
+        enabled: true
+        stdio: true
+
+server:
+  port: 0  # Disable HTTP server for Stdio-only mode
+
+logging:
+  level:
+    com.rikkei.smarthub: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"

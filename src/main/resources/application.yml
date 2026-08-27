@@ -1,0 +1,88 @@
+spring:
+  application:
+    name: smarthub
+  profiles:
+    active: ${SPRING_PROFILES_ACTIVE:dev}
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/smarthub}
+    username: ${SPRING_DATASOURCE_USERNAME:smarthub}
+    password: ${SPRING_DATASOURCE_PASSWORD:smarthub}
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+        jdbc:
+          lob:
+            non_contextual_creation: true
+    open-in-view: false
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: true
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:}
+      chat:
+        options:
+          model: ${OPENAI_CHAT_MODEL:gpt-4o-mini}
+          temperature: 0.1
+      embedding:
+        options:
+          model: ${OPENAI_EMBEDDING_MODEL:text-embedding-3-small}
+    vertex:
+      ai:
+        gemini:
+          api-key: ${GEMINI_API_KEY:}
+          chat:
+            options:
+              model: ${GEMINI_CHAT_MODEL:gemini-1.5-flash}
+              temperature: 0.1
+  mcp:
+    client:
+      enabled: true
+      stdio:
+        command: java
+        args: -jar,${MCP_SERVER_JAR_PATH:../mcp-server/target/mcp-server-1.0.0-SNAPSHOT.jar}
+
+server:
+  port: ${SERVER_PORT:8080}
+  servlet:
+    context-path: /api
+
+logging:
+  level:
+    com.rikkei.smarthub: DEBUG
+    org.springframework.ai: DEBUG
+    org.springframework.jdbc: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n"
+
+langfuse:
+  public-key: ${LANGFUSE_PUBLIC_KEY:}
+  secret-key: ${LANGFUSE_SECRET_KEY:}
+  host: ${LANGFUSE_HOST:https://cloud.langfuse.com}
+  enabled: ${LANGFUSE_ENABLED:true}
+
+rag:
+  chunk-size: ${RAG_CHUNK_SIZE:500}
+  chunk-overlap: ${RAG_CHUNK_OVERLAP:100}
+  similarity-threshold: ${RAG_SIMILARITY_THRESHOLD:0.7}
+  max-results: ${RAG_MAX_RESULTS:5}
+
+agent:
+  max-iterations: ${AGENT_MAX_ITERATIONS:6}
+
+mcp:
+  server:
+    enabled: ${MCP_SERVER_ENABLED:true}
+  sql-validator:
+    max-limit: ${MCP_SQL_MAX_LIMIT:100}

@@ -1,0 +1,36 @@
+spring:
+  application:
+    name: smarthub-test
+  datasource:
+    url: jdbc:tc:postgresql:16:///smarthub
+    username: test
+    password: test
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    show-sql: true
+  flyway:
+    enabled: false
+  ai:
+    openai:
+      api-key: test-key
+    vertex:
+      ai:
+        gemini:
+          api-key: test-key
+
+langfuse:
+  enabled: false
+
+rag:
+  chunk-size: 300
+  chunk-overlap: 50
+  similarity-threshold: 0.5
+  max-results: 3
+
+agent:
+  max-iterations: 3
+
+mcp:
+  server:
+    enabled: false
